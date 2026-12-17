@@ -1,0 +1,36 @@
+# 死亡骑士 · 冰霜 ｜ 至暗之夜第二赛季官方示例
+# 保留示例的天赋、装备和消耗品，技能优先级按所选版本的内核默认设置执行。
+# 来源 https://github.com/simulationcraft/simc/blob/32e64b4263ac9e6602d8542450f354f6b03a44f4/profiles/MID2/MID2_Death_Knight_Frost.simc
+
+deathknight="MID2_Death_Knight_Frost"
+source=default
+spec=frost
+level=90
+race=human
+role=attack
+position=back
+talents=CsPAAAAAAAAAAAAAAAAAAAAAAMAGAADYYYMiBjhZGDmZmZmZmZmBAAAAAAAAgxYgBAsMMhMWwMjhBGAGmBAwA
+omnium_talents=rune_of_unleashed_fire/rune_of_lynxlike_reflexes/rune_of_lingering/rune_of_burning_haste/rune_of_overload
+
+potion=potion_of_recklessness_2
+flask=flask_of_the_shattered_sun_2
+food=silvermoon_parade
+augmentation=void_touched
+temporary_enchant=main_hand:thalassian_phoenix_oil_2/off_hand:thalassian_phoenix_oil_2
+
+head=baleful_graveknights_casque,id=271474,bonus_id=4786/12854/13692/13698/13750,gem_id=240983,redirected_base_stats=251126
+neck=aqirbane_reliquary,id=268265,bonus_id=13335/13708/13848,gem_id=240908/240908
+shoulders=baleful_graveknights_gibbets,id=271472,bonus_id=4786/12854/13691/13697,redirected_base_stats=251138
+back=silken_voodoo_drape,id=268253,bonus_id=13335/13848,content_tuning=883
+chest=reckless_spirit_breastplate,id=268222,bonus_id=13335/13848,enchant_id=7987,content_tuning=883
+wrists=spellbreakers_bracers,id=237834,bonus_id=8793/8960/12384/13750/13751/13836/12497,gem_id=240908
+hands=baleful_graveknights_deathgrips,id=271475,bonus_id=4786/12854/13691/13697
+waist=girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848,gem_id=240908,content_tuning=883
+legs=baleful_graveknights_greaves,id=271473,bonus_id=40/13693/13698/13846,ilevel=344,enchant_id=8159,content_tuning=8078
+feet=spellbreakers_march,id=237828,bonus_id=8790/8960/12384/13751/13836/12497
+finger1=sickening_signet_of_atroxus,id=252258,bonus_id=12854/13335,gem_id=240908,enchant_id=7967,content_tuning=883
+finger2=vile_alchemists_band,id=268249,bonus_id=12854/13335,gem_id=240908,enchant_id=7967,content_tuning=883
+trinket1=voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848
+trinket2=zuljins_guillotine_technique,id=270173,bonus_id=13335/13848,content_tuning=883
+main_hand=amanmuso_warlords_vengeance,id=268209,bonus_id=13335/13848,enchant_id=3368,content_tuning=883
+off_hand=jaw_of_the_shackled_goddess,id=268202,bonus_id=13847/13848,enchant_id=3847

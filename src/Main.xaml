@@ -1,0 +1,489 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="SimCBot  ·  测试服战斗模拟工坊" Width="1200" Height="870" MinWidth="946" MinHeight="660" WindowStartupLocation="CenterScreen"
+ FontFamily="Microsoft YaHei UI, Segoe UI" FontSize="14" Foreground="#EBF0F6" Background="#10141D" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+ <Window.Resources>
+  <SolidColorBrush x:Key="Hint" Color="#A2B0C4"/>
+  <SolidColorBrush x:Key="Mint" Color="#69E6C7"/>
+  <SolidColorBrush x:Key="Edge" Color="#303A4C"/>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="#293445"/><Setter Property="Foreground" Value="#E2EAF5"/>
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="Padding" Value="15,9"/>
+   <Setter Property="BorderBrush" Value="Transparent"/><Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="HorizontalContentAlignment" Value="Center"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border Name="Surface" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+     <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="BorderBrush" Value="#6CE5C5"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="Opacity" Value=".72"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Surface" Property="Opacity" Value=".42"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="Button" x:Key="Go" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Background" Value="#63E4BF"/><Setter Property="Foreground" Value="#072C29"/></Style>
+  <Style TargetType="Button" x:Key="Nav" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="#AFBCD0"/><Setter Property="Padding" Value="17,9"/></Style>
+  <Style TargetType="Button" x:Key="Tool" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Background" Value="#1B2331"/><Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="Padding" Value="24,19"/><Setter Property="BorderBrush" Value="{StaticResource Edge}"/></Style>
+  <Style TargetType="Border" x:Key="Panel"><Setter Property="Background" Value="#19212E"/><Setter Property="CornerRadius" Value="11"/><Setter Property="BorderBrush" Value="{StaticResource Edge}"/><Setter Property="BorderThickness" Value="1"/><Setter Property="Padding" Value="21,18"/></Style>
+  <Style TargetType="TextBlock" x:Key="H"><Setter Property="FontSize" Value="19"/><Setter Property="FontWeight" Value="Bold"/></Style>
+  <Style TargetType="TextBlock" x:Key="Note"><Setter Property="Foreground" Value="{StaticResource Hint}"/><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="LineHeight" Value="21"/><Setter Property="FontSize" Value="13"/><Setter Property="FontWeight" Value="Normal"/></Style>
+  <Style TargetType="TextBlock" x:Key="Label"><Setter Property="Foreground" Value="#BAC8D9"/><Setter Property="FontSize" Value="13"/><Setter Property="Margin" Value="0,14,0,6"/></Style>
+  <Style TargetType="TextBox"><Setter Property="Background" Value="#101620"/><Setter Property="BorderBrush" Value="#354359"/><Setter Property="Foreground" Value="#DBE6F3"/><Setter Property="CaretBrush" Value="#6EEEE1"/><Setter Property="Padding" Value="10,8"/><Setter Property="SelectionBrush" Value="#207B77"/></Style>
+  <Style TargetType="ComboBoxItem">
+   <Setter Property="Foreground" Value="#DCE5F2"/><Setter Property="Padding" Value="11,8"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBoxItem">
+    <Border Name="Line" Padding="{TemplateBinding Padding}" Background="#1E293A"><ContentPresenter/></Border>
+    <ControlTemplate.Triggers><Trigger Property="IsSelected" Value="True"><Setter TargetName="Line" Property="Background" Value="#255552"/></Trigger><Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Line" Property="Background" Value="#34485F"/></Trigger></ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="ComboBox">
+   <Setter Property="Height" Value="37"/><Setter Property="SelectedIndex" Value="0"/><Setter Property="Foreground" Value="#EBF1FA"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBox">
+    <Grid Name="Root">
+     <Border CornerRadius="6" Background="#111823" BorderBrush="#39475B" BorderThickness="1"/>
+     <ToggleButton Focusable="False" ClickMode="Press" IsChecked="{Binding IsDropDownOpen,Mode=TwoWay,RelativeSource={RelativeSource TemplatedParent}}">
+      <ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border Background="Transparent" Padding="0,0,13,0"><Path HorizontalAlignment="Right" VerticalAlignment="Center" Data="M0,0 L5,5 10,0" Stroke="#A7BDD0" StrokeThickness="1.6"/></Border></ControlTemplate></ToggleButton.Template>
+     </ToggleButton>
+     <ContentPresenter Name="Value" Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" Margin="12,0,30,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+     <TextBox Name="PART_EditableTextBox" Visibility="Hidden" Background="Transparent" Margin="9,0,31,0" BorderThickness="0" Padding="0" VerticalContentAlignment="Center" IsReadOnly="{TemplateBinding IsReadOnly}"/>
+     <Popup Name="PART_Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" Focusable="False">
+      <Border Background="#1E293A" BorderBrush="#43556C" BorderThickness="1" MinWidth="{Binding ActualWidth, ElementName=Root}" MaxHeight="275" Padding="2"><ScrollViewer VerticalScrollBarVisibility="Auto"><ItemsPresenter/></ScrollViewer></Border>
+     </Popup>
+    </Grid>
+    <ControlTemplate.Triggers><Trigger Property="IsEditable" Value="True"><Setter TargetName="Value" Property="Visibility" Value="Hidden"/><Setter TargetName="PART_EditableTextBox" Property="Visibility" Value="Visible"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Root" Property="Opacity" Value=".45"/></Trigger></ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="RadioButton">
+   <Setter Property="Foreground" Value="#AFBDD0"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+    <Border Name="Chip" CornerRadius="6" Background="Transparent" Padding="6,8"><ContentPresenter HorizontalAlignment="Center"/></Border>
+    <ControlTemplate.Triggers><Trigger Property="IsChecked" Value="True"><Setter TargetName="Chip" Property="Background" Value="#244B4D"/><Setter Property="Foreground" Value="#78F1D2"/><Setter Property="FontWeight" Value="Bold"/></Trigger></ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="CheckBox"><Setter Property="Foreground" Value="#D1DDEA"/><Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="Cursor" Value="Hand"/></Style>
+  <Style TargetType="Expander"><Setter Property="Foreground" Value="#BDCCDE"/><Setter Property="FontSize" Value="13"/><Setter Property="HorizontalContentAlignment" Value="Stretch"/></Style>
+  <Style TargetType="ListView"><Setter Property="Background" Value="#151D2A"/><Setter Property="Foreground" Value="White"/><Setter Property="BorderThickness" Value="0"/><Setter Property="SelectionMode" Value="Single"/></Style>
+  <Style TargetType="GridViewColumnHeader"><Setter Property="Foreground" Value="#A4B5CB"/><Setter Property="Height" Value="39"/><Setter Property="FontSize" Value="13"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="GridViewColumnHeader"><Border Background="#223043" Padding="8,0"><ContentPresenter VerticalAlignment="Center"/></Border></ControlTemplate></Setter.Value></Setter></Style>
+  <Style TargetType="ListViewItem"><Setter Property="Foreground" Value="#DEE8F6"/><Setter Property="Height" Value="43"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListViewItem"><Border Name="Cell" BorderBrush="#283347" BorderThickness="0,0,0,1" Background="#18212F"><GridViewRowPresenter VerticalAlignment="Center" Content="{TemplateBinding Content}" Columns="{Binding Path=View.Columns, RelativeSource={RelativeSource AncestorType=ListView}}"/></Border>
+    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Cell" Property="Background" Value="#28384B"/></Trigger><Trigger Property="IsSelected" Value="True"><Setter TargetName="Cell" Property="Background" Value="#224645"/><Setter Property="Foreground" Value="#8DF8D9"/></Trigger></ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+ </Window.Resources>
+ <Grid Background="#10141D">
+  <Grid.RowDefinitions><RowDefinition Height="68"/><RowDefinition/><RowDefinition Height="32"/></Grid.RowDefinitions>
+  <Border Background="#0C1018" BorderBrush="#26303F" BorderThickness="0,0,0,1">
+   <DockPanel VerticalAlignment="Center" Margin="32,0" MaxWidth="1320">
+    <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" Margin="0,0,43,0">
+     <Border Background="#60E5C2" CornerRadius="9" Width="33" Height="33">
+      <Path Data="M0,12 h5 v9 h-5z M8,6 h5 v15 h-5z M16,0 h5 v21 h-5z" Fill="#0E2A30" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+     </Border>
+     <TextBlock Text="SimCBot" Foreground="White" FontFamily="Segoe UI" FontWeight="Bold" FontSize="24" Margin="10,0,0,0" VerticalAlignment="Center"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+     <Ellipse Name="Dot" Width="7" Height="7" Fill="#65E5BC" Margin="0,0,9,0"/>
+     <TextBlock Name="Build" FontSize="13" Foreground="#ADBED4"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal">
+     <Button Name="HomeTab" Style="{StaticResource Nav}" Content="工具首页"/>
+     <Button Name="WorkTab" Style="{StaticResource Nav}" Content="模拟工作区" Margin="5,0"/>
+     <Button Name="HistoryTab" Style="{StaticResource Nav}" Content="历史报告"/>
+     <Button Name="EngineTab" Style="{StaticResource Nav}" Content="内核更新" Margin="5,0"/>
+    </StackPanel>
+   </DockPanel>
+  </Border>
+  <Grid Grid.Row="1" Margin="30,0,24,0" MaxWidth="1320">
+  <ScrollViewer Name="Home" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+   <StackPanel Margin="0,21,6,6">
+   <Border CornerRadius="11" BorderBrush="#34505B" BorderThickness="1" Height="174">
+    <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0.12"><GradientStop Color="#1C323D" Offset="0"/><GradientStop Color="#1E3C48" Offset=".55"/><GradientStop Color="#377B80" Offset="1"/></LinearGradientBrush></Border.Background>
+    <Grid ClipToBounds="True">
+     <Viewbox Height="174" HorizontalAlignment="Right" Stretch="Uniform" IsHitTestVisible="False">
+      <Canvas Width="610" Height="174" ClipToBounds="True">
+       <Ellipse Canvas.Left="355" Canvas.Top="15" Width="140" Height="140" Fill="#F8D38F"/>
+       <Ellipse Canvas.Left="338" Canvas.Top="-2" Width="174" Height="174" Stroke="#8FEED79A" StrokeThickness="1"/>
+       <Ellipse Canvas.Left="320" Canvas.Top="-20" Width="210" Height="210" Stroke="#4CE9D6A9" StrokeThickness="1"/>
+       <Path Data="M0,174 L108,138 135,139 188,85 211,100 252,62 274,87 285,82 341,130 398,88 436,109 533,35 587,85 610,70 610,174Z" Fill="#669F9B"/>
+       <Path Data="M204,110 L252,62 232,101 249,92 238,117 M446,103 L533,35 508,80 515,78 498,97 482,96" Fill="#A9CAB0"/>
+       <Path Data="M25,174 L134,130 200,142 234,122 258,124 302,85 330,95 392,143 477,105 521,112 568,75 610,88 610,174Z" Fill="#37707B"/>
+       <Path Data="M302,85 L318,123 289,104 275,120 255,128Z M568,75 L544,111 567,96 594,107Z" Fill="#548C8F"/>
+       <Path Data="M94,174 L186,151 252,143 288,149 335,126 372,130 396,105 451,97 486,126 552,112 610,145 610,174Z" Fill="#204559"/>
+       <Path Data="M377,130 L379,92 374,92 384,69 392,92 389,92 389,98 398,98 398,60 394,60 404,38 414,60 411,60 411,82 416,82 416,45 412,45 423,14 434,45 430,45 430,75 438,75 438,64 435,64 445,43 456,64 453,64 453,95 461,95 461,84 457,84 466,62 475,84 472,84 473,122 429,136Z" Fill="#203F50"/>
+       <Path Data="M422,19 V5 L441,10 423,14 M401,64 h3 v10 h-3z M421,51 h3 v12 h-3z M444,70 h3 v10 h-3z M382,96h2v7h-2z M465,89h2v8h-2z" Fill="#F4A859"/>
+       <Path Data="M323,174 L378,122 400,122 400,98 397,98 397,92 403,92 403,96 410,96 410,92 415,92 415,96 423,96 423,92 429,92 429,96 436,96 436,92 441,92 441,119 470,111 518,147 587,102 610,100 610,174 Z" Fill="#152E41"/>
+       <Path Data="M413,123 V111 Q420,96 427,111 L427,123 451,137 406,153 445,174 414,174 386,152 438,136Z" Fill="#DCAC73"/>
+       <Path Data="M0,174 L125,160 192,144 246,164 304,147 377,174 M458,174 L533,140 575,142 610,120 610,174 Z" Fill="#132B3A"/>
+       <Path Canvas.Left="200" Canvas.Top="35" Data="M0,-4 L1,-1 4,0 1,1 0,4 -1,1 -4,0 -1,-1Z" Fill="#C7EFE6"/><Path Canvas.Left="288" Canvas.Top="59" Data="M0,-4 L1,-1 4,0 1,1 0,4 -1,1 -4,0 -1,-1Z" Fill="#C7EFE6"/><Path Canvas.Left="310" Canvas.Top="21" Data="M0,-4 L1,-1 4,0 1,1 0,4 -1,1 -4,0 -1,-1Z" Fill="#C7EFE6"/><Path Canvas.Left="542" Canvas.Top="18" Data="M0,-4 L1,-1 4,0 1,1 0,4 -1,1 -4,0 -1,-1Z" Fill="#C7EFE6"/><Path Canvas.Left="162" Canvas.Top="85" Data="M0,-4 L1,-1 4,0 1,1 0,4 -1,1 -4,0 -1,-1Z" Fill="#C7EFE6"/><Path Canvas.Left="245" Canvas.Top="21" Data="M0,-4 L1,-1 4,0 1,1 0,4 -1,1 -4,0 -1,-1Z" Fill="#C7EFE6"/><Path Canvas.Left="115" Canvas.Top="90" Data="M0,-4 L1,-1 4,0 1,1 0,4 -1,1 -4,0 -1,-1Z" Fill="#C7EFE6"/><Path Canvas.Left="572" Canvas.Top="51" Data="M0,-4 L1,-1 4,0 1,1 0,4 -1,1 -4,0 -1,-1Z" Fill="#C7EFE6"/><Path Canvas.Left="136" Canvas.Top="48" Data="M0,-4 L1,-1 4,0 1,1 0,4 -1,1 -4,0 -1,-1Z" Fill="#C7EFE6"/>
+       <Path Canvas.Left="215" Canvas.Top="133" Stretch="Fill" Width="10" Height="20" Data="M10,0 L4,14 7,14 2,24 6,24 0,35 20,35 14,24 18,24 13,14 16,14 Z" Fill="#142D3B"/><Path Canvas.Left="231" Canvas.Top="131" Stretch="Fill" Width="14" Height="28" Data="M10,0 L4,14 7,14 2,24 6,24 0,35 20,35 14,24 18,24 13,14 16,14 Z" Fill="#142D3B"/><Path Canvas.Left="282" Canvas.Top="138" Stretch="Fill" Width="11" Height="22" Data="M10,0 L4,14 7,14 2,24 6,24 0,35 20,35 14,24 18,24 13,14 16,14 Z" Fill="#142D3B"/><Path Canvas.Left="304" Canvas.Top="122" Stretch="Fill" Width="18.5" Height="37" Data="M10,0 L4,14 7,14 2,24 6,24 0,35 20,35 14,24 18,24 13,14 16,14 Z" Fill="#142D3B"/><Path Canvas.Left="319" Canvas.Top="118" Stretch="Fill" Width="25" Height="50" Data="M10,0 L4,14 7,14 2,24 6,24 0,35 20,35 14,24 18,24 13,14 16,14 Z" Fill="#142D3B"/><Path Canvas.Left="336" Canvas.Top="143" Stretch="Fill" Width="11" Height="22" Data="M10,0 L4,14 7,14 2,24 6,24 0,35 20,35 14,24 18,24 13,14 16,14 Z" Fill="#142D3B"/><Path Canvas.Left="534" Canvas.Top="118" Stretch="Fill" Width="17" Height="34" Data="M10,0 L4,14 7,14 2,24 6,24 0,35 20,35 14,24 18,24 13,14 16,14 Z" Fill="#142D3B"/><Path Canvas.Left="553" Canvas.Top="101" Stretch="Fill" Width="27.5" Height="55" Data="M10,0 L4,14 7,14 2,24 6,24 0,35 20,35 14,24 18,24 13,14 16,14 Z" Fill="#142D3B"/><Path Canvas.Left="565" Canvas.Top="116" Stretch="Fill" Width="17.5" Height="35" Data="M10,0 L4,14 7,14 2,24 6,24 0,35 20,35 14,24 18,24 13,14 16,14 Z" Fill="#142D3B"/><Path Canvas.Left="592" Canvas.Top="87" Stretch="Fill" Width="27.5" Height="55" Data="M10,0 L4,14 7,14 2,24 6,24 0,35 20,35 14,24 18,24 13,14 16,14 Z" Fill="#142D3B"/><Path Canvas.Left="603" Canvas.Top="103" Stretch="Fill" Width="20" Height="40" Data="M10,0 L4,14 7,14 2,24 6,24 0,35 20,35 14,24 18,24 13,14 16,14 Z" Fill="#142D3B"/>
+      </Canvas>
+     </Viewbox>
+     <StackPanel Margin="30,0" VerticalAlignment="Center">
+      <TextBlock Name="CatalogHint" Foreground="#7FE3CC" FontSize="13" FontWeight="SemiBold"/>
+      <TextBlock Text="测试服战斗模拟工坊" FontSize="32" FontWeight="Bold" Margin="0,6,0,9"/>
+      <TextBlock Text="从角色出发，比较装备、天赋和不同战斗场景下的表现。" Foreground="#C3D7E2"/>
+     </StackPanel>
+    </Grid>
+   </Border>
+   <Border Style="{StaticResource Panel}" Margin="0,12,0,0" Padding="14,10">
+    <Expander Name="SpecStatus">
+     <Expander.Header>
+      <WrapPanel>
+       <TextBlock Text="专精状态" FontSize="14" FontWeight="SemiBold" Foreground="#E6EDF6" Margin="4,0,16,0"/>
+       <TextBlock Name="SpecSummary" VerticalAlignment="Center" Foreground="#7AE5CB" Margin="0,0,16,0"/>
+       <TextBlock Name="SpecWarning" VerticalAlignment="Center" Foreground="#FFC78D"/>
+      </WrapPanel>
+     </Expander.Header>
+     <StackPanel Margin="28,9,10,3">
+      <TextBlock Name="SpecBlocked" Style="{StaticResource Note}" Foreground="#FFB690"/>
+      <TextBlock Name="SpecLimited" Style="{StaticResource Note}" Foreground="#F6D293" Margin="0,4,0,0"/>
+      <TextBlock Name="SpecFailed" Style="{StaticResource Note}" Foreground="#FFB690" Margin="0,4,0,0" Visibility="Collapsed"/>
+      <TextBlock Name="SpecUntested" Style="{StaticResource Note}" Margin="0,4,0,0" Text="未验证　治疗专精和增辉唤魔师暂无内置示例。可导入角色试跑，伤害输出无法反映治疗量或团队增益。"/>
+      <DockPanel Margin="0,9,0,0">
+       <Button Name="Probe" Content="复测专精示例" Padding="12,6" DockPanel.Dock="Left" Margin="0,0,12,0"/>
+       <TextBlock Name="ProbeStatus" Style="{StaticResource Note}" VerticalAlignment="Center" Text="只使用内置示例，在本机逐个试跑。结果按内核版本保留。"/>
+      </DockPanel>
+     </StackPanel>
+    </Expander>
+   </Border>
+   <DockPanel Margin="0,17,0,13"><Button Name="Browse" DockPanel.Dock="Right" Content="浏览职业示例   →" Foreground="#7AE5CB" Background="Transparent" Padding="6,3"/><TextBlock Text="选择模拟工具" Style="{StaticResource H}"/></DockPanel>
+   <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="16"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="14"/><RowDefinition/></Grid.RowDefinitions>
+    <Button Name="QuickCard" Grid.Column="0" Grid.Row="0" Style="{StaticResource Tool}" MinHeight="108"><DockPanel>
+     <Border Background="#1D3D3F" CornerRadius="12" Width="56" Height="56" Margin="0,0,18,0"><Canvas Width="34" Height="34"><Path Data="M20,1 L5,21 H15 L12,34 29,13 H18 Z" Stroke="#6CE6C5" StrokeThickness="2.3" StrokeLineJoin="Round" StrokeEndLineCap="Round" StrokeStartLineCap="Round"/></Canvas></Border>
+     <Path DockPanel.Dock="Right" Data="M1,1 L7,7 1,13" Stroke="#8F9EB1" StrokeThickness="1.7" VerticalAlignment="Center" Margin="9,0,0,0"/>
+     <StackPanel VerticalAlignment="Center"><TextBlock Text="快速模拟" Foreground="#6CE6C5" FontWeight="Bold" FontSize="20"/><TextBlock Text="查看当前角色的每秒伤害、技能占比和施法顺序" Style="{StaticResource Note}" Margin="0,6,0,0"/></StackPanel>
+    </DockPanel></Button>
+    <Button Name="GearCard" Grid.Column="2" Grid.Row="0" Style="{StaticResource Tool}" MinHeight="108"><DockPanel>
+     <Border Background="#3D342D" CornerRadius="12" Width="56" Height="56" Margin="0,0,18,0"><Canvas Width="34" Height="34"><Path Data="M9,4 H25 V12 Q25,22 17,22 Q9,22 9,12Z M9,8 H3 V10 Q3,17 10,17 M25,8 H31 V10 Q31,17 24,17 M17,22 V29 M10,30 H24" Stroke="#FFC774" StrokeThickness="2.3" StrokeLineJoin="Round" StrokeEndLineCap="Round" StrokeStartLineCap="Round"/></Canvas></Border>
+     <Path DockPanel.Dock="Right" Data="M1,1 L7,7 1,13" Stroke="#8F9EB1" StrokeThickness="1.7" VerticalAlignment="Center" Margin="9,0,0,0"/>
+     <StackPanel VerticalAlignment="Center"><TextBlock Text="配装优化" Foreground="#FFC774" FontWeight="Bold" FontSize="20"/><TextBlock Text="组合背包中的装备与天赋，比较各方案的输出" Style="{StaticResource Note}" Margin="0,6,0,0"/></StackPanel>
+    </DockPanel></Button>
+    <Button Name="DropsCard" Grid.Column="0" Grid.Row="2" Style="{StaticResource Tool}" MinHeight="108"><DockPanel>
+     <Border Background="#302F4B" CornerRadius="12" Width="56" Height="56" Margin="0,0,18,0"><Canvas Width="34" Height="34"><Path Data="M4,12 L10,4 H24 L30,12 17,30 Z M4,12 H30 M10,4 L13,12 17,30 21,12 24,4 M13,12 L17,4 21,12" Stroke="#A9ABFF" StrokeThickness="2.3" StrokeLineJoin="Round" StrokeEndLineCap="Round" StrokeStartLineCap="Round"/></Canvas></Border>
+     <Path DockPanel.Dock="Right" Data="M1,1 L7,7 1,13" Stroke="#8F9EB1" StrokeThickness="1.7" VerticalAlignment="Center" Margin="9,0,0,0"/>
+     <StackPanel VerticalAlignment="Center"><TextBlock Text="掉落评估" Foreground="#A9ABFF" FontWeight="Bold" FontSize="20"/><TextBlock Text="按副本和首领查找装备，逐件试穿并比较提升" Style="{StaticResource Note}" Margin="0,6,0,0"/></StackPanel>
+    </DockPanel></Button>
+    <Button Name="AdvancedCard" Grid.Column="2" Grid.Row="2" Style="{StaticResource Tool}" MinHeight="108"><DockPanel>
+     <Border Background="#1D354B" CornerRadius="12" Width="56" Height="56" Margin="0,0,18,0"><Canvas Width="34" Height="34"><Path Data="M3,7 H8 M16,7 H31 M3,17 H18 M26,17 H31 M3,27 H10 M18,27 H31 M8,7 a4,4 0 1 0 8,0 a4,4 0 1 0 -8,0 M18,17 a4,4 0 1 0 8,0 a4,4 0 1 0 -8,0 M10,27 a4,4 0 1 0 8,0 a4,4 0 1 0 -8,0" Stroke="#76C4FF" StrokeThickness="2.3" StrokeLineJoin="Round" StrokeEndLineCap="Round" StrokeStartLineCap="Round"/></Canvas></Border>
+     <Path DockPanel.Dock="Right" Data="M1,1 L7,7 1,13" Stroke="#8F9EB1" StrokeThickness="1.7" VerticalAlignment="Center" Margin="9,0,0,0"/>
+     <StackPanel VerticalAlignment="Center"><TextBlock Text="高级模拟" Foreground="#76C4FF" FontWeight="Bold" FontSize="20"/><TextBlock Text="编辑角色配置与技能优先级，预览实际模拟参数" Style="{StaticResource Note}" Margin="0,6,0,0"/></StackPanel>
+    </DockPanel></Button>
+   </Grid>
+   <DockPanel Margin="0,23,0,12"><Button Name="AllReports" DockPanel.Dock="Right" Foreground="#7AE5CB" Background="Transparent" Padding="6,3" Content="全部历史   →"/><TextBlock Text="最近报告" Style="{StaticResource H}"/></DockPanel>
+   <Border Style="{StaticResource Panel}" Padding="16,4"><StackPanel Name="Recent"/></Border>
+   </StackPanel>
+  </ScrollViewer>
+  <Grid Name="Work" Margin="0,15,6,0" Visibility="Collapsed">
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+   <DockPanel Margin="0,0,0,14">
+    <Button Name="Back" DockPanel.Dock="Left" Style="{StaticResource Nav}" Content="‹   工具首页" Padding="0,6,16,6"/>
+    <TextBlock DockPanel.Dock="Right" Name="Version" VerticalAlignment="Center" Foreground="#A5B6CE" FontSize="13"/>
+    <StackPanel Orientation="Horizontal"><Button Name="QuickTab" Content="快速模拟" Style="{StaticResource Nav}" Margin="2,0"/><Button Name="GearTab" Content="配装优化" Style="{StaticResource Nav}" Margin="2,0"/><Button Name="DropsTab" Content="掉落评估" Style="{StaticResource Nav}" Margin="2,0"/><Button Name="AdvancedTab" Content="高级模拟" Style="{StaticResource Nav}" Margin="2,0"/></StackPanel>
+   </DockPanel>
+   <Grid Grid.Row="1" Name="Inputs">
+    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="17"/><ColumnDefinition Width="332"/></Grid.ColumnDefinitions>
+    <DockPanel>
+    <UniformGrid Name="Sections" Rows="1" Background="#121926" DockPanel.Dock="Top" Margin="0,0,3,10">
+     <RadioButton GroupName="Section" Name="IntroTab" Content="角色"/>
+     <RadioButton GroupName="Section" Name="ItemsTab" Content="装备" IsChecked="True"/>
+     <RadioButton GroupName="Section" Name="FindTab" Content="物品库"/>
+     <RadioButton GroupName="Section" Name="EnhanceTab" Content="强化"/>
+     <RadioButton GroupName="Section" Name="SuppliesTab" Content="消耗品"/>
+     <RadioButton GroupName="Section" Name="FolioTab" Content="宝典"/>
+     <RadioButton GroupName="Section" Name="TalentsTab" Content="天赋"/>
+     <RadioButton GroupName="Section" Name="PickedTab" Content="已选"/>
+    </UniformGrid>
+    <ScrollViewer Name="LeftScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+     <StackPanel Margin="0,0,3,0">
+      <Border Style="{StaticResource Panel}"><StackPanel>
+       <StackPanel Name="SourceArea">
+       <DockPanel>
+        <Button Name="Save" DockPanel.Dock="Right" Content="另存配置" Padding="10,5" Style="{StaticResource Nav}"/>
+        <Button Name="CopyProfile" DockPanel.Dock="Right" Content="复制" Padding="10,5" Style="{StaticResource Nav}"/>
+        <Button Name="Zoom" DockPanel.Dock="Right" Content="展开编辑" Padding="10,5" Style="{StaticResource Nav}"/>
+        <TextBlock Name="InputTitle" Text="导入角色" Style="{StaticResource H}"/>
+       </DockPanel>
+       <UniformGrid Rows="1" Background="#121926" Margin="0,13,0,12">
+        <RadioButton Name="Addon" GroupName="Source" Content="插件导入" IsChecked="True"/>
+        <RadioButton Name="Examples" GroupName="Source" Content="职业示例"/>
+        <RadioButton Name="Past" GroupName="Source" Content="最近使用"/>
+       </UniformGrid>
+       <StackPanel Name="Library" Visibility="Collapsed">
+        <TextBlock Style="{StaticResource Note}" Text="选择职业与专精。示例用于体验模拟流程，装备与天赋以实际角色为准。"/>
+        <Grid Margin="0,12,0,10">
+         <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+         <ComboBox Name="Class" Margin="0,0,8,0"/><ComboBox Name="Spec" Grid.Column="1" Margin="0,0,8,0"/>
+         <Button Grid.Column="2" Name="Sample" Content="载入示例" Style="{StaticResource Go}"/>
+        </Grid>
+        <TextBlock Name="SampleHint" Style="{StaticResource Note}" Foreground="#EEC27C" Margin="0,0,0,4"/>
+       </StackPanel>
+       <DockPanel Name="PreviousRuns" Visibility="Collapsed" Margin="0,0,0,8">
+        <Button DockPanel.Dock="Right" Name="LoadPast" Content="载入角色" Margin="10,0,0,0"/>
+        <ComboBox Name="RecentPicker"/>
+       </DockPanel>
+       <StackPanel Name="Editor">
+        <DockPanel Margin="0,0,0,10">
+         <Button Name="Paste" DockPanel.Dock="Right" Content="粘贴" Padding="12,6" Foreground="#75EBD0"/>
+         <Button Name="Import" DockPanel.Dock="Right" Content="导入文件" Padding="12,6" Margin="8,0"/>
+         <TextBlock Name="How" Style="{StaticResource Note}" VerticalAlignment="Center" Text="在游戏内输入 /simc，将插件导出的完整文本粘贴到下方。"/>
+        </DockPanel>
+        <TextBox Name="Profile" Height="142" AcceptsReturn="True" AcceptsTab="True" FontFamily="Consolas, Microsoft YaHei UI" FontSize="13" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" SpellCheck.IsEnabled="False"/>
+       </StackPanel>
+       </StackPanel>
+       <Border Name="Identity" Background="#12212B" BorderBrush="#2A464F" BorderThickness="1" CornerRadius="7" Margin="0,13,0,0" Padding="14,11">
+        <DockPanel>
+         <Button Name="EditSource" DockPanel.Dock="Right" Content="更换角色" Padding="10,6" VerticalAlignment="Center"/>
+         <StackPanel>
+          <TextBlock Name="ProfileHint" Foreground="#7CE6CD" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+          <TextBlock Name="ProfileMeta" Style="{StaticResource Note}" Margin="0,3,0,0"/>
+          <TextBlock Name="SpecNotice" Style="{StaticResource Note}" Margin="0,5,0,0" Visibility="Collapsed"/>
+         </StackPanel>
+        </DockPanel>
+       </Border>
+       <DockPanel Name="QuickTalent" Margin="0,11,0,0"><TextBlock Text="使用天赋" Margin="0,0,13,0" VerticalAlignment="Center"/><ComboBox Name="TalentPicker"/></DockPanel>
+       <Expander Name="Equipped" Header="查看当前装备" Margin="0,12,0,0"><WrapPanel Name="Loadout" Margin="0,8,0,0"/></Expander>
+      </StackPanel></Border>
+      <Border Style="{StaticResource Panel}" Name="Candidates" Margin="0,14,0,0" Visibility="Collapsed"><StackPanel>
+       <DockPanel><Button DockPanel.Dock="Right" Name="ClearPicks" Content="全部取消" Padding="9,5"/><Button DockPanel.Dock="Right" Name="AllPicks" Content="全选本页" Margin="0,0,7,0" Padding="9,5"/><TextBlock Name="CandidateTitle" Style="{StaticResource H}"/></DockPanel>
+       <TextBlock Name="CandidateHelp" Style="{StaticResource Note}" Margin="0,6,0,8"/>
+       <StackPanel Name="Items">
+        <Grid Margin="0,4,0,11">
+         <Grid.ColumnDefinitions><ColumnDefinition Width="1.25*"/><ColumnDefinition/><ColumnDefinition Width="1.65*"/></Grid.ColumnDefinitions>
+         <ComboBox Name="PartFilter" Margin="0,0,8,0"/>
+         <ComboBox Name="OriginFilter" Grid.Column="1" Margin="0,0,8,0"/>
+         <Grid Grid.Column="2"><TextBox Name="ItemFilter" Height="37"/><TextBlock Name="SearchHint" Text="搜索名称或编号" IsHitTestVisible="False" Style="{StaticResource Note}" VerticalAlignment="Center" Margin="11,0,0,0"/></Grid>
+        </Grid>
+        <WrapPanel Name="Locks"/>
+        <DockPanel Name="SetLimit" Margin="0,6,0,9">
+          <TextBlock Name="SetInfo" VerticalAlignment="Center" Style="{StaticResource Note}" Margin="0,0,16,0"/>
+          <ComboBox Name="Minimum" MaxWidth="235" HorizontalAlignment="Left" Width="177">
+           <ComboBoxItem Content="不限套装件数"/><ComboBoxItem Content="至少保留两件"/><ComboBoxItem Content="至少保留四件"/>
+          </ComboBox>
+        </DockPanel>
+       </StackPanel>
+       <StackPanel Name="Find">
+       <WrapPanel Margin="0,0,0,9">
+        <RadioButton Name="JournalMode" GroupName="LibraryMode" Content="副本掉落" IsChecked="True"/>
+        <RadioButton Name="CatalogMode" GroupName="LibraryMode" Content="职业示例、套装与清单" Margin="6,0"/>
+        <RadioButton Name="NumberMode" GroupName="LibraryMode" Content="按编号添加"/>
+       </WrapPanel>
+       <StackPanel Name="Journal">
+        <Grid Margin="0,0,0,8">
+         <Grid.ColumnDefinitions><ColumnDefinition Width="1.3*"/><ColumnDefinition Width="1.4*"/><ColumnDefinition/></Grid.ColumnDefinitions>
+         <ComboBox Name="JournalZone" Margin="0,0,7,0" ToolTip="手册区域"/>
+         <ComboBox Name="JournalBoss" Grid.Column="1" Margin="0,0,7,0" ToolTip="首领"/>
+         <ComboBox Name="JournalSlot" Grid.Column="2" ToolTip="部位"/>
+        </Grid>
+        <DockPanel Margin="0,0,0,8">
+         <TextBox Name="JournalLevel" DockPanel.Dock="Right" Width="78" MaxLength="4" Height="37" ToolTip="仅用于试穿，请填写希望比较的装等"/>
+         <TextBlock Text="试穿装等" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="12,0,9,0"/>
+         <Grid><TextBox Name="JournalQuery" Height="37" MaxLength="90"/>
+          <TextBlock Name="JournalPrompt" Style="{StaticResource Note}" Text="搜索装备、首领或物品编号" VerticalAlignment="Center" IsHitTestVisible="False" Margin="10,0,0,0"/>
+         </Grid>
+        </DockPanel>
+        <ScrollViewer Name="JournalScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" MaxHeight="202" Background="#111925" Padding="9,3">
+         <StackPanel Name="JournalItems"/>
+        </ScrollViewer>
+        <TextBlock Name="JournalCount" Style="{StaticResource Note}" Margin="0,5,0,6"/>
+        <WrapPanel>
+         <Button Name="JournalPrev" Content="上一页" Padding="10,6" Margin="0,0,6,6"/>
+         <Button Name="JournalNext" Content="下一页" Padding="10,6" Margin="0,0,6,6"/>
+         <Button Name="JournalSelect" Content="选本页" Padding="10,6" Margin="0,0,6,6"/>
+         <Button Name="JournalClear" Content="清空选择" Padding="10,6" Margin="0,0,6,6"/>
+         <Button Name="JournalAdd" Content="加入候选" Style="{StaticResource Go}" Padding="10,6" Margin="0,0,0,6"/>
+        </WrapPanel>
+        <TextBlock Style="{StaticResource Note}" Margin="0,0,0,9" Text="至暗之夜手册 · 测试服 12.2.0.71509 快照。未核对职业、难度及开放条件。试穿不带宝石和附魔，戒指与饰品自动尝试两栏。"/>
+       </StackPanel>
+       <StackPanel Name="ItemSearch" Visibility="Collapsed"/>
+       <Grid Name="NumberSearch" Visibility="Collapsed" Margin="0,0,0,11">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="1.1*"/><ColumnDefinition Width="1.2*"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <StackPanel Margin="0,0,8,0"><TextBlock Text="替换部位" Style="{StaticResource Note}" Margin="0,0,0,4"/><ComboBox Name="Slot"/></StackPanel>
+        <StackPanel Grid.Column="1" Margin="0,0,8,0"><TextBlock Text="物品编号" Style="{StaticResource Note}" Margin="0,0,0,4"/><TextBox Name="ItemNumber" Height="37" MaxLength="10"/></StackPanel>
+        <StackPanel Grid.Column="2" Margin="0,0,8,0"><TextBlock Text="装等（选填）" Style="{StaticResource Note}" Margin="0,0,0,4"/><TextBox Name="Level" Height="37" MaxLength="4"/></StackPanel>
+        <Button Grid.Column="3" Name="AddItem" Content="添加" Foreground="#7FEACF" VerticalAlignment="Bottom" Height="37"/>
+       </Grid>
+       </StackPanel>
+       <StackPanel Name="Enhance">
+        <Expander Name="UpgradeInfo" Visibility="Collapsed" Margin="0,1,0,12">
+         <Expander.Header>
+          <WrapPanel>
+           <TextBlock Text="升级材料与部位最高装等" FontWeight="SemiBold" Foreground="#DAE6F3" Margin="0,0,12,0"/>
+           <TextBlock Name="UpgradeSummary" Foreground="#77E4C8"/>
+          </WrapPanel>
+         </Expander.Header>
+         <Border Background="#111A27" BorderBrush="#2C3B50" BorderThickness="1" CornerRadius="7" Margin="0,8,0,0" Padding="12,9">
+          <StackPanel>
+           <StackPanel Name="UpgradeBalances"/>
+           <Grid Name="UpgradeLevels">
+            <Grid.ColumnDefinitions>
+             <ColumnDefinition Width="1.25*"/><ColumnDefinition Width="1*"/><ColumnDefinition Width="1*"/><ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+           </Grid>
+           <TextBlock Name="UpgradeNote" Style="{StaticResource Note}" Margin="0,7,0,0"/>
+          </StackPanel>
+         </Border>
+        </Expander>
+       </StackPanel>
+       <StackPanel Name="Supplies"/>
+       <StackPanel Name="Folio"/>
+       <StackPanel Name="Talents">
+        <DockPanel Margin="0,5,0,12">
+          <Button Name="CopyTalent" Content="复制代码" DockPanel.Dock="Right" Padding="10,6" Margin="8,0,0,0"/>
+          <ComboBox Name="SavedTalent"/>
+        </DockPanel>
+        <Expander Header="添加自定义天赋"><StackPanel Margin="0,8,0,0">
+         <TextBlock Text="方案名称" Style="{StaticResource Note}"/><TextBox Name="TalentName" MaxLength="40" Margin="0,4,0,9"/>
+         <TextBlock Text="粘贴游戏内导出的完整天赋代码" Style="{StaticResource Note}"/>
+         <TextBox Name="TalentCode" Height="76" TextWrapping="Wrap" MaxLength="4096" VerticalScrollBarVisibility="Auto" Margin="0,4,0,8"/>
+         <Button Name="AddTalent" Content="加入比较" Style="{StaticResource Go}" HorizontalAlignment="Right"/>
+        </StackPanel></Expander>
+       </StackPanel>
+       <StackPanel Name="Picked">
+         <Button Name="ResetPicks" Content="重置全部选择和手动候选" HorizontalAlignment="Left" Margin="0,0,0,12"/>
+       </StackPanel>
+       <Expander Name="Manual" Header="粘贴或编辑完整候选配置"><StackPanel>
+        <TextBlock Style="{StaticResource Note}" Margin="0,8" Text="每行一条装备配置，例如 trinket1=,id=270175。按编号添加时不继承宝石或附魔。配装优化也接受单独的天赋配置行。"/>
+        <TextBox Name="Extra" Height="72" AcceptsReturn="True" FontFamily="Consolas, Microsoft YaHei UI" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"/>
+       </StackPanel></Expander>
+       <TextBlock Name="Count" Foreground="{StaticResource Mint}" TextWrapping="Wrap" Margin="0,13,0,5"/>
+       <WrapPanel Name="Choices" Orientation="Horizontal"/>
+       <TextBlock Name="NoChoices" Style="{StaticResource Note}" Margin="0,8,0,0"/>
+      </StackPanel></Border>
+      <Border Name="Explanation" Style="{StaticResource Panel}" Margin="0,14,0,0"><StackPanel>
+       <TextBlock Name="Purpose" FontWeight="SemiBold" FontSize="16"/>
+       <TextBlock Name="Description" Style="{StaticResource Note}" Margin="0,7,0,0"/>
+      </StackPanel></Border>
+     </StackPanel>
+    </ScrollViewer>
+    </DockPanel>
+    <Border Grid.Column="2" Style="{StaticResource Panel}" Padding="18,16,11,15">
+     <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Name="Controls" Margin="0,0,7,0">
+      <DockPanel><Button Name="Reset" Content="恢复默认" Style="{StaticResource Nav}" Padding="7,5" DockPanel.Dock="Right"/><TextBlock Text="模拟设置" Style="{StaticResource H}"/></DockPanel>
+      <Border Background="#11252C" CornerRadius="7" Margin="0,13,0,0" Padding="12,7"><TextBlock Name="VersionNotice" Style="{StaticResource Note}"/></Border>
+      <TextBlock Style="{StaticResource Label}" Text="战斗场景"/>
+      <ComboBox Name="Fight"><ComboBoxItem Content="站桩输出" Tag="Patchwerk"/><ComboBoxItem Content="地下城片段" Tag="DungeonSlice"/><ComboBoxItem Content="频繁增援" Tag="HecticAddCleave"/><ComboBoxItem Content="轻度移动" Tag="LightMovement"/><ComboBoxItem Content="高频移动" Tag="HeavyMovement"/><ComboBoxItem Content="目标施法" Tag="CastingPatchwerk"/><ComboBoxItem Content="单怪增援" Tag="CleaveAdd"/></ComboBox>
+      <TextBlock Name="FightHelp" Style="{StaticResource Note}" Margin="0,6,0,0"/>
+      <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition/></Grid.ColumnDefinitions>
+       <StackPanel><TextBlock Style="{StaticResource Label}" Text="目标数量"/><ComboBox Name="Targets" IsEditable="True"/><TextBlock Style="{StaticResource Label}" Text="模拟次数"/><ComboBox Name="Iterations" IsEditable="True"/></StackPanel>
+       <StackPanel Grid.Column="2"><TextBlock Style="{StaticResource Label}" Text="战斗时长（秒）"/><ComboBox Name="Seconds" IsEditable="True"/><TextBlock Style="{StaticResource Label}" Text="处理线程"/><ComboBox Name="Threads" IsEditable="True"/></StackPanel>
+      </Grid>
+      <CheckBox Name="Precise" Content="高精度比较（模拟次数乘以 4）" Margin="0,14,0,0"/>
+      <TextBlock Name="PlanInfo" Style="{StaticResource Note}" Margin="0,10,0,0" Text="初次试跑建议 1,000 次。区分接近的方案时，请增加模拟次数并查看统计误差。"/>
+      <Border BorderBrush="{StaticResource Edge}" BorderThickness="0,1,0,0" Margin="0,15,0,0" Padding="0,13,0,0">
+       <Expander Name="More" Header="高级选项"><StackPanel Margin="0,10,0,0">
+        <CheckBox Name="Fixed" Content="固定战斗时长" Margin="0,3,0,8"/>
+        <CheckBox Name="NoBuff" Content="关闭默认团队增益" Margin="0,3,0,8"/>
+        <Expander Name="BuffSettings" Header="选择团队增益">
+          <StackPanel><UniformGrid Columns="2" Name="BuffGrid" Margin="0,6,0,4"/>
+          <TextBlock Style="{StaticResource Note}" Text="取消勾选可关闭外部增益，角色仍可能自行提供对应效果。"/></StackPanel>
+        </Expander>
+        <StackPanel Name="Season"><TextBlock Style="{StaticResource Label}" Text="覆盖装备效果"/>
+         <ComboBox Name="Tier"><ComboBoxItem Tag="auto" Content="使用实际装备"/><ComboBoxItem Tag="none" Content="关闭第二、三赛季套装"/><ComboBoxItem Tag="2" Content="第三赛季两件套"/><ComboBoxItem Tag="4" Content="第三赛季四件套（含两件套）"/></ComboBox>
+         <TextBlock Style="{StaticResource Note}" Name="TierNote" Margin="0,7,0,0"/>
+        </StackPanel>
+       </StackPanel></Expander>
+      </Border>
+      <Button Name="Preview" Content="预览模拟输入" Margin="0,14,0,0"/>
+     </StackPanel></ScrollViewer>
+    </Border>
+   </Grid>
+   <Border Grid.Row="2" Style="{StaticResource Panel}" Margin="0,13,0,0" Padding="18,13">
+    <DockPanel>
+     <Button Name="Start" DockPanel.Dock="Right" Style="{StaticResource Go}" MinWidth="148" Height="46" FontSize="16" ToolTipService.ShowOnDisabled="True"/>
+     <Button Name="OpenReport" DockPanel.Dock="Right" Content="完整报告  ↗" Margin="0,0,12,0" Visibility="Collapsed" VerticalAlignment="Center"/>
+     <StackPanel DockPanel.Dock="Left" Margin="0,0,25,0" Name="Score" Visibility="Collapsed"><TextBlock Text="平均每秒伤害" Foreground="#A3B5CA" FontSize="12"/><TextBlock Name="DPS" Text="—" FontFamily="Segoe UI" Foreground="{StaticResource Mint}" FontSize="24" FontWeight="Bold"/></StackPanel>
+     <StackPanel VerticalAlignment="Center" Margin="0,0,10,0">
+      <TextBlock Name="ResultTitle" TextTrimming="CharacterEllipsis" FontWeight="SemiBold"/>
+      <TextBlock Name="ResultInfo" Style="{StaticResource Note}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Margin="0,4,0,0"/>
+      <ProgressBar Name="Progress" Height="4" Margin="0,5,0,0" Visibility="Collapsed" Foreground="#55DFBF" Background="#334458"/>
+     </StackPanel>
+    </DockPanel>
+   </Border>
+  </Grid>
+  <Grid Name="History" Margin="0,23,6,0" Visibility="Collapsed">
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+   <StackPanel Margin="0,0,0,14">
+    <DockPanel><Button Name="ReportsFolder" Content="打开报告目录" DockPanel.Dock="Right"/><Button Name="BackHistory" Content="全部记录" DockPanel.Dock="Right" Margin="0,0,10,0"/><TextBlock Name="HistoryTitle" FontSize="26" FontWeight="Bold"/></DockPanel>
+    <TextBlock Name="HistoryHint" Style="{StaticResource Note}" Margin="0,9,0,0"/>
+    <TextBox Name="Search" Margin="0,12,0,0" ToolTip="输入角色、专精或工具名称筛选" MaxLength="120"/>
+    <UniformGrid Name="BatchMetrics" Rows="1" Margin="0,17,0,1">
+     <Border Style="{StaticResource Panel}" Margin="0,0,8,0" Padding="18,13"><StackPanel>
+      <TextBlock Text="当前配置" Style="{StaticResource Note}"/><TextBlock Name="Starting" FontSize="26" FontWeight="SemiBold" Margin="0,3" FontFamily="Segoe UI"/><TextBlock Text="平均每秒伤害" Style="{StaticResource Note}"/>
+     </StackPanel></Border>
+     <Border Style="{StaticResource Panel}" Margin="4,0" Background="#183136" BorderBrush="#2D5456" Padding="18,13"><StackPanel>
+      <TextBlock Text="本批最高" Foreground="#A1E2D6"/><TextBlock Name="Best" FontSize="26" FontFamily="Segoe UI" Foreground="#74EDD0" FontWeight="SemiBold" Margin="0,3"/><TextBlock Name="BestName" Style="{StaticResource Note}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
+     </StackPanel></Border>
+     <Border Style="{StaticResource Panel}" Margin="8,0,0,0" Padding="18,13"><StackPanel>
+      <TextBlock Text="相对当前配置" Style="{StaticResource Note}"/><TextBlock Name="Gap" FontSize="26" FontWeight="SemiBold" FontFamily="Segoe UI" Foreground="#FFCF80" Margin="0,3"/><TextBlock Name="GapInfo" Style="{StaticResource Note}"/>
+     </StackPanel></Border>
+    </UniformGrid>
+   </StackPanel>
+   <Border Grid.Row="1" Style="{StaticResource Panel}" Padding="8">
+    <Grid><ListView Name="Rows" ScrollViewer.HorizontalScrollBarVisibility="Auto"><ListView.View><GridView AllowsColumnReorder="False"><GridViewColumn Header="模拟时间" Width="115" DisplayMemberBinding="{Binding Time}"/>
+<GridViewColumn Header="角色" Width="133" DisplayMemberBinding="{Binding Player}"/>
+<GridViewColumn Header="专精" Width="116" DisplayMemberBinding="{Binding Spec}"/>
+<GridViewColumn Header="模拟工具" Width="84" DisplayMemberBinding="{Binding Tool}"/>
+<GridViewColumn Header="方案" Width="142"><GridViewColumn.CellTemplate><DataTemplate><TextBlock Text="{Binding Label}" ToolTip="{Binding Label}" TextTrimming="CharacterEllipsis" MaxWidth="125"/></DataTemplate></GridViewColumn.CellTemplate></GridViewColumn>
+<GridViewColumn Header="场景" Width="168" DisplayMemberBinding="{Binding Fight}"/>
+<GridViewColumn Header="每秒伤害" Width="99" DisplayMemberBinding="{Binding Dps}"/>
+<GridViewColumn Header="误差" Width="78" DisplayMemberBinding="{Binding Error}"/>
+<GridViewColumn Header="游戏版本" Width="147" DisplayMemberBinding="{Binding Version}"/></GridView></ListView.View></ListView>
+    <ListView Name="Rank" ScrollViewer.HorizontalScrollBarVisibility="Auto"><ListView.View><GridView AllowsColumnReorder="False"><GridViewColumn Header="排名" Width="62" DisplayMemberBinding="{Binding Place}"/>
+<GridViewColumn Header="方案" Width="355" ><GridViewColumn.CellTemplate><DataTemplate><TextBlock Text="{Binding Label}" ToolTip="{Binding Label}" TextTrimming="CharacterEllipsis" MaxWidth="340"/></DataTemplate></GridViewColumn.CellTemplate></GridViewColumn>
+<GridViewColumn Header="每秒伤害" Width="124" DisplayMemberBinding="{Binding Dps}"/>
+<GridViewColumn Header="相对当前" Width="120" DisplayMemberBinding="{Binding Change}"/>
+<GridViewColumn Header="变化比例" Width="110" DisplayMemberBinding="{Binding Ratio}"/>
+<GridViewColumn Header="误差" Width="90" DisplayMemberBinding="{Binding Error}"/>
+<GridViewColumn Header="区分度" Width="155" DisplayMemberBinding="{Binding Signal}"/></GridView></ListView.View></ListView>
+    <TextBlock Name="EmptyMessage" HorizontalAlignment="Center" VerticalAlignment="Center" Style="{StaticResource Note}"/>
+    </Grid>
+   </Border>
+   <DockPanel Grid.Row="2" Margin="0,13,0,0">
+    <Button Name="ShowReport" Style="{StaticResource Go}" DockPanel.Dock="Right" Content="打开完整报告  ↗"/>
+    <Button Name="ShowFiles" DockPanel.Dock="Right" Content="查看文件" Margin="0,0,9,0"/>
+    <Button Name="Restore" DockPanel.Dock="Right" Content="载入角色和设置" Margin="0,0,9,0"/>
+    <Button Name="ViewBatch" DockPanel.Dock="Right" Content="查看同批对比" Margin="0,0,9,0"/>
+    <Button Name="BatchReport" DockPanel.Dock="Right" Content="整批报告  ↗" Margin="0,0,9,0"/>
+    <Button Name="ReturnWork" HorizontalAlignment="Left" Content="‹   返回工作区" Style="{StaticResource Nav}"/>
+   </DockPanel>
+  </Grid>
+  <Border Name="Engine"  Style="{StaticResource Panel}" Margin="0,22,6,0" Visibility="Collapsed" Padding="24,20">
+   <DockPanel>
+    <StackPanel DockPanel.Dock="Top">
+     <TextBlock Style="{StaticResource H}" Text="内核更新"/>
+     <TextBlock Style="{StaticResource Note}" Margin="0,7,0,15" Text="从官方仓库同步最新源码，在本机编译并试跑。验证通过后自动切换，历史报告和程序界面保持不变。"/>
+     <Border Background="#101823" Padding="16,14" CornerRadius="9">
+      <UniformGrid Columns="3">
+       <StackPanel><TextBlock Foreground="#A5B6C8" Text="当前提交"/><TextBlock Name="Commit" FontFamily="Consolas" FontSize="19" Margin="0,7,0,0"/></StackPanel>
+       <StackPanel><TextBlock Foreground="#A5B6C8" Text="测试服数据"/><TextBlock Name="PTRBuild" FontFamily="Consolas" FontSize="19" Margin="0,7,0,0"/></StackPanel>
+       <StackPanel><TextBlock Foreground="#A5B6C8" Text="简体中文客户端词表"/><TextBlock Text="12.2.0.71509" FontFamily="Consolas" FontSize="19" Margin="0,7,0,0"/></StackPanel>
+      </UniformGrid>
+     </Border>
+     <WrapPanel Margin="0,18,0,8">
+      <Button Name="Check" Content="检查更新" Margin="0,0,9,4"/>
+      <Button Name="Update" Style="{StaticResource Go}" Content="同步最新内核" Margin="0,0,9,4"/>
+      <Button Name="Rollback" Content="回退到上一版" Margin="0,0,16,4"/>
+      <Button Name="Github" Content="查看上游提交  ↗" Margin="0,0,0,4"/>
+     </WrapPanel>
+     <WrapPanel Margin="0,4,0,10">
+      <CheckBox Name="AutoCheck" Content="启动时检查更新" IsChecked="True" Margin="0,2,24,4"/>
+      <CheckBox Name="AutoUpdate" Content="发现新提交后自动同步并切换" Margin="0,2,0,4"/>
+     </WrapPanel>
+     <TextBlock Style="{StaticResource Note}" Text="模拟可离线运行。同步时需要联网和 w64devkit，首次编译可能需要几分钟，请留出至少 3 GB 空间。更新失败时仍可使用当前内核。"/>
+     <TextBlock Name="UpdateState" Margin="0,14,0,10" Foreground="#6AE6C6" FontWeight="Bold"/>
+    </StackPanel>
+    <Border Background="#101721" Padding="13" CornerRadius="9">
+     <TextBox Name="Log" Background="Transparent" Foreground="#D6F1EE" FontSize="13" FontFamily="Consolas, Microsoft YaHei UI" BorderThickness="0" IsReadOnly="True" VerticalScrollBarVisibility="Auto" TextWrapping="Wrap" Text="等待操作。同步日志会显示在这里。"/>
+    </Border>
+   </DockPanel>
+  </Border>
+  </Grid>
+  <DockPanel Grid.Row="2" Margin="25,0">
+   <TextBlock Name="Notice" DockPanel.Dock="Right" Foreground="#77CFC0" FontSize="12" VerticalAlignment="Center" Margin="12,0,0,0"/>
+   <TextBlock Name="Status" VerticalAlignment="Center" FontSize="12" Foreground="#A2B0C4" TextTrimming="CharacterEllipsis" Text="本机计算   ·   角色数据仅保存在本机"/>
+  </DockPanel>
+ </Grid>
+</Window>
+

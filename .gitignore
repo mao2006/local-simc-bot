@@ -1,0 +1,8 @@
+.work/
+dist/
+build/
+upstream/
+smoke/
+*.tar.gz
+*.zip
+*.log

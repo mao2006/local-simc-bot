@@ -1,0 +1,36 @@
+# 恶魔猎手 · 复仇 ｜ 至暗之夜第二赛季官方示例
+# 保留示例的天赋、装备和消耗品，技能优先级按所选版本的内核默认设置执行。
+# 来源 https://github.com/simulationcraft/simc/blob/32e64b4263ac9e6602d8542450f354f6b03a44f4/profiles/MID2/MID2_Demon_Hunter_Vengeance.simc
+
+demonhunter="MID2_Demon_Hunter_Vengeance_Annihilator"
+source=default
+spec=vengeance
+level=90
+race=night_elf
+timeofday=night
+role=tank
+position=front
+talents=CUkAAAAAAAAAAAAAAAAAAAAAAAAYMzMjZmZkZmZY2MzMjBjZGzYmZGDzYmx2YmtxAAAAAAAABMzM2AAAAwgxMzMzSbzMzAgBAAAgB
+
+potion=lights_potential_2
+flask=flask_of_the_magisters_2
+food=silvermoon_parade
+augmentation=void_touched
+temporary_enchant=main_hand:thalassian_phoenix_oil_2/off_hand:thalassian_phoenix_oil_2
+
+head=abyssal_doomhounds_relentless_stare,id=271537,bonus_id=13668/13847,ilevel=344,gem_id=240983,enchant_id=7961,redirected_base_stats=271875
+neck=aqirbane_reliquary,id=268265,ilevel=344,gem_id=240916/240916
+shoulders=abyssal_doomhounds_jaws,id=271535,ilevel=334,enchant_id=7971,redirected_base_stats=251223
+back=silken_voodoo_drape,id=268253,ilevel=344
+chest=abyssal_doomhounds_coreguard,id=271540,ilevel=334,enchant_id=7987
+wrists=silvermoon_agents_deflectors,id=244576,ilevel=331,gem_id=240916,embellishment=arcanoweave_lining,crafted_stats=36/40
+hands=abyssal_doomhounds_studded_gauntlets,id=271538,ilevel=334,redirected_base_stats=251124
+waist=sash_of_the_forlorn_vessel,id=268256,ilevel=344,gem_id=240916
+legs=abyssal_doomhounds_legwraps,id=271536,ilevel=344,enchant_id=8161,redirected_base_stats=268225
+feet=arctic_explorers_legwraps,id=251153,ilevel=334,enchant_id=8019
+finger1=apex_brutes_claw_ring,id=268252,ilevel=334,gem_id=240916/240916,enchant_id=8025
+finger2=ritual_binders_ring,id=159459,ilevel=334,gem_id=240916/240916,enchant_id=8025
+trinket1=gebbos_bottomless_bag,id=270164,ilevel=334
+trinket2=zuljins_guillotine_technique,id=270173,ilevel=334
+main_hand=amanmuso_warlords_vengeance,id=268209,ilevel=344,enchant_id=8039
+off_hand=spellbreakers_warglaive,id=237840,ilevel=331,embellishment=darkmoon_sigil_hunt,enchant_id=8039,crafted_stats=36/40

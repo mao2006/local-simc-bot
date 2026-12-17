@@ -1,0 +1,40 @@
+# 术士 · 痛苦 ｜ 至暗之夜第二赛季样例的测试服适配版
+# 沿用正式服装备和消耗品，按天赋名称与节点匹配测试服 12.2.0.71509 并重新编码。
+# 使用内核默认技能优先级。此配置供验证模拟流程，天赋点数和效果请以当前测试服为准。
+# 测试服未找到以下原天赋，已留空：Cascading Calamity、Practiced Pestilence。
+# 来源 https://github.com/simulationcraft/simc/blob/32e64b4263ac9e6602d8542450f354f6b03a44f4/profiles/MID2/MID2_Warlock_Affliction.simc
+
+warlock="MID2_Warlock_Affliction_Hellcaller"
+source=default
+spec=affliction
+level=90
+race=troll
+role=spell
+position=ranged_back
+talents=CkQAAAAAAAAAAAAAAAAAAAAAAwMzMzYmFGmZmZWGAAwMzyDs8AzMLzDMAgFYgZxoxMgMbglBAAgZAAgZGwMzYwMmxMzgZmZGAwAAYA
+omnium_talents=136822:1/136819:1/136817:1/136815:1/141201:1
+
+potion=liquid_luster_2
+flask=flask_of_the_shattered_sun_2
+food=harandar_celebration
+augmentation=void_touched
+temporary_enchant=main_hand:thalassian_phoenix_oil_2
+
+head=venomkeepers_horrific_cowl,id=271874,bonus_id=40/13335/13663/13695/13696/13846/13848,gem_id=240967,enchant_id=7961,content_tuning=883
+neck=aqirbane_reliquary,id=268265,bonus_id=13662/13668/13848/13987,gem_id=240902/240894
+shoulders=spires_of_the_damned_necrolyte,id=271544,bonus_id=13694/13697,ilevel=334,enchant_id=8001,redirected_base_stats=239031
+back=silken_voodoo_drape,id=268253,ilevel=344
+chest=damned_necrolytes_rattling_robes,id=271549,bonus_id=12854/13690/13698,enchant_id=7987,redirected_base_stats=251139
+wrists=martyrs_bindings,id=239648,bonus_id=8790/8960/12214/12384/13750,ilevel=331,gem_id=240910
+hands=damned_necrolytes_charred_grasps,id=271547,bonus_id=13691/13697/13848,redirected_base_stats=268243
+waist=ethereal_netherwrap,id=251222,bonus_id=12854/13662/13750,gem_id=240910
+legs=damned_necrolytes_leg_bindings,id=271545,bonus_id=12854/13693/13698,enchant_id=7935,redirected_base_stats=251160
+feet=cackling_soultreads,id=268255,ilevel=344,enchant_id=7993
+finger1=band_of_the_amani_warlord,id=273792,bonus_id=12854/13662/13668,gem_id=240910,enchant_id=7967
+finger2=apex_brutes_claw_ring,id=268252,bonus_id=12854/13662/13668,gem_id=240914,enchant_id=7967
+trinket1=stormbound_emblem_of_dazar,id=273649,bonus_id=12854/13662
+trinket2=font_of_venomous_rage,id=270168,bonus_id=13662/13848
+main_hand=janthrazet_the_soul_fang,id=271092,bonus_id=40/13335/13848,enchant_id=8689,content_tuning=883
+off_hand=alnhara_lantern,id=245769,bonus_id=8960/13751/13771/13836/9627,crafted_stats=32/36
+warlock.soul_shards=0
+warlock.default_pet=sayaad

@@ -1,0 +1,35 @@
+# 猎人 · 野兽控制 ｜ 至暗之夜第二赛季官方示例
+# 保留示例的天赋、装备和消耗品，技能优先级按所选版本的内核默认设置执行。
+# 来源 https://github.com/simulationcraft/simc/blob/32e64b4263ac9e6602d8542450f354f6b03a44f4/profiles/MID2/MID2_Hunter_Beast_Mastery.simc
+
+hunter="MID2_Hunter_Beast_Mastery"
+source=default
+spec=beast_mastery
+level=90
+race=dwarf
+role=attack
+position=ranged_back
+talents=C0PAAAAAAAAAAAAAAAAAAAAAAAMmxwCsAzwQDbAAYGGzsMzwMmZYYmxYmxMzYGzsYmZMjZwYaGAAAAwMAAAMmZGgZ2IbwsA2GAGA
+omnium_talents=136822:1/136819:1/136817:1/136821:1/141294:1/141201:1/141198:1
+
+potion=potion_of_recklessness_2
+flask=flask_of_the_blood_knights_2
+food=silvermoon_parade
+augmentation=void_touched
+temporary_enchant=main_hand:thalassian_phoenix_oil_2
+
+head=crushing_coiler_coif,id=271441,bonus_id=12854/13695,ilevel=334,gem_id=240983,enchant_id=7961,crafted_stats=36/49
+neck=aqirbane_reliquary,id=268265,bonus_id=13668/13987,ilevel=344,gem_id=240898/240898
+shoulders=jaws_of_the_skulking_viper,id=271490,bonus_id=13662,ilevel=344,enchant_id=8031,redirected_base_stats=268231
+back=silken_voodoo_drape,id=268253,ilevel=344
+chest=skulking_vipers_scuteplate,id=271495,bonus_id=13662/13846,ilevel=344,enchant_id=7987,redirected_base_stats=271876
+wrists=farstriders_plated_bracers,id=244584,bonus_id=1808/8960/12214/12384/13751/13836/9627,ilevel=331,gem_id=240898,crafted_stats=32/36
+hands=skulking_vipers_hidepiercers,id=271493,bonus_id=13662/14049,ilevel=334,redirected_base_stats=281238
+waist=farstriders_trophy_belt,id=244581,bonus_id=1808/8960/12214/12384/13751/13836/9627,ilevel=331,gem_id=240898,crafted_stats=32/36
+legs=skulking_vipers_coiled_legwraps,id=271491,bonus_id=13662,ilevel=344,enchant_id=8159,redirected_base_stats=268237
+feet=greaves_of_the_noxious_depths,id=271440,bonus_id=12854,ilevel=334,enchant_id=7963,crafted_stats=36/32
+finger1=band_of_the_swarmcaller,id=281029,bonus_id=13668,ilevel=334,gem_id=240898,enchant_id=7967
+finger2=sickening_signet_of_atroxus,id=252258,bonus_id=13668,ilevel=334,gem_id=240898,enchant_id=7967
+trinket1=twisted_horrors_tendril,id=281215,ilevel=340
+trinket2=voracious_heart_of_ulatek,id=270175,ilevel=344
+main_hand=caustic_repose_greatbow,id=268207,bonus_id=13708,ilevel=344,enchant_id=8689

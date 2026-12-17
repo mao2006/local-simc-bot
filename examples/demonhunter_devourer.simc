@@ -1,0 +1,36 @@
+# 恶魔猎手 · 噬灭 ｜ 至暗之夜第二赛季官方示例
+# 保留示例的天赋、装备和消耗品，技能优先级按所选版本的内核默认设置执行。
+# 来源 https://github.com/simulationcraft/simc/blob/32e64b4263ac9e6602d8542450f354f6b03a44f4/profiles/MID2/MID2_Demon_Hunter_Devourer.simc
+
+demonhunter="MID2_Demon_Hunter_Devourer_Void-Scarred"
+source=default
+spec=devourer
+level=90
+race=void_elf
+role=spell
+position=back
+talents=CgcBAAAAAAAAAAAAAAAAAAAAAAAWMzMzMzMzMwMAAAAAAALzYMYGAAAAAAAAmxMMmZmZYmZGzsNzYsptFAEwAMjZmZbmZa2mZbmZMjBA
+omnium_talents=136822:1/136819:1/136817:1/136818:1/141201:1
+
+potion=potion_of_recklessness_2
+flask=flask_of_the_magisters_2
+food=blooming_feast
+augmentation=void_touched
+temporary_enchant=main_hand:thalassian_phoenix_oil_2/off_hand:thalassian_phoenix_oil_2
+
+head=abyssal_doomhounds_relentless_stare,id=271537,bonus_id=13668/13847,ilevel=344,gem_id=240967,enchant_id=7991,redirected_base_stats=271875
+neck=aqirbane_reliquary,id=268265,bonus_id=13668/13708,ilevel=344,gem_id=240908/240892
+shoulders=abyssal_doomhounds_jaws,id=271535,ilevel=334,enchant_id=8031,redirected_base_stats=251223
+back=silken_voodoo_drape,id=268253,ilevel=344
+chest=abyssal_doomhounds_coreguard,id=271540,ilevel=334,enchant_id=7987,redirected_base_stats=251159
+wrists=silvermoon_agents_deflectors,id=244576,ilevel=331,gem_id=240918,embellishment=arcanoweave_lining,crafted_stats=32/36
+hands=abyssal_doomhounds_studded_gauntlets,id=271538,ilevel=334
+waist=sash_of_the_forlorn_vessel,id=268256,bonus_id=13668,ilevel=344,gem_id=240898
+legs=coiled_hex_legguards,id=268225,ilevel=344,enchant_id=7935
+feet=silvermoon_agents_sneakers,id=244569,ilevel=331,embellishment=arcanoweave_lining,enchant_id=7993,crafted_stats=36/49
+finger1=charged_sandstone_band,id=158366,bonus_id=13750,ilevel=334,gem_id=240898,enchant_id=7967
+finger2=vile_alchemists_band,id=268249,bonus_id=13668,ilevel=334,gem_id=240898,enchant_id=7967
+trinket1=freightrunners_flask,id=250215,ilevel=334
+trinket2=gebbos_bottomless_bag,id=270164,ilevel=334
+main_hand=janthrazet_the_soul_fang,id=271092,ilevel=344,enchant_id=8689
+off_hand=baleful_hexblade,id=268211,ilevel=344,enchant_id=8689

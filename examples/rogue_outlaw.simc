@@ -1,0 +1,37 @@
+# 潜行者 · 狂徒 ｜ 至暗之夜第二赛季官方示例
+# 保留示例的天赋、装备和消耗品，技能优先级按所选版本的内核默认设置执行。
+# 测试服内核 32e64b42 的默认技能循环仍引用已移除的天赋，暂不可用。
+# 来源 https://github.com/simulationcraft/simc/blob/32e64b4263ac9e6602d8542450f354f6b03a44f4/profiles/MID2/MID2_Rogue_Outlaw.simc
+
+rogue="MID2_Rogue_Outlaw"
+source=default
+spec=outlaw
+level=90
+race=dwarf
+role=attack
+position=back
+talents=CQQAAAAAAAAAAAAAAAAAAAAAAAgx2MMzMmZmtZmZmZMmF4BmZbaZw2MAAAAAALLzMzwMzMziZmZbAAAAYmBAjZxwQGYWYhWYjBYmBDMA
+omnium_talents=136822:1/136823:1/136817:1/136820:1/141201:1
+
+potion=lights_potential_2
+flask=flask_of_the_shattered_sun_2
+food=harandar_celebration
+augmentation=void_touched
+temporary_enchant=main_hand:thalassian_phoenix_oil_2/off_hand:thalassian_phoenix_oil_2
+
+head=chosen_bloodslayers_spirit_shroud,id=271510,bonus_id=13692/13698/13750/13847/13848,gem_id=240967,enchant_id=8017,redirected_base_stats=271875
+neck=aqirbane_reliquary,id=268265,bonus_id=13662/13668/13708/13848,gem_id=240914/240898
+shoulders=chosen_bloodslayers_voodoo_guards,id=271508,bonus_id=12854/13694/13697,redirected_base_stats=251223
+back=adherents_silken_shroud,id=239656,bonus_id=8960/12384/13751/13836/9627,crafted_stats=32/40
+chest=chosen_bloodslayers_banded_poncho,id=271513,bonus_id=12854/13690/13698,enchant_id=7987,redirected_base_stats=251226
+wrists=silvermoon_agents_deflectors,id=244576,bonus_id=8790/8960/12214/12384/13534,ilevel=331,gem_id=240890
+hands=chosen_bloodslayers_fanged_grips,id=271511,bonus_id=12854/13691/13697,redirected_base_stats=251124
+waist=rootwalker_harness,id=251189,bonus_id=13534,ilevel=334,gem_id=240890
+legs=chosen_bloodslayers_reinforced_pants,id=271509,bonus_id=12854/13693/13698,enchant_id=8163,redirected_base_stats=159313
+feet=bespittled_slitherslippers,id=268261,ilevel=334,enchant_id=7963
+finger1=ritual_binders_ring,id=159459,bonus_id=13534,ilevel=334,gem_id=240890,enchant_id=7967
+finger2=alluring_bubbleband,id=268266,bonus_id=12854/13662/13668,gem_id=240906,enchant_id=7967
+trinket1=voracious_heart_of_ulatek,id=270175,bonus_id=40/13335/13848,ilevel=344
+trinket2=zuljins_guillotine_technique,id=270173,bonus_id=40/13335/13848,ilevel=344
+main_hand=amanmuso_warlords_vengeance,id=268209,ilevel=344,enchant_id=8039
+off_hand=sharpened_lightwood_slasher,id=275070,bonus_id=12854/13662,enchant_id=8039
